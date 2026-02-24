@@ -1,0 +1,21 @@
+ANTI-MONEY LAUNDERING (AML) GUIDELINES
+
+1. SUSPICIOUS ACTIVITY REPORTING
+Transactions identified as potentially fraudulent must be evaluated for SAR filing.
+Any pattern of structuring (multiple transactions just below reporting thresholds) must trigger enhanced review.
+SARs must be filed within 30 days of detection for domestic transactions.
+
+2. CUSTOMER DUE DILIGENCE
+Enhanced due diligence is required for customers with repeated fraud flags.
+Transaction patterns deviating more than 3 standard deviations from customer baseline require investigation.
+New accounts with immediate high-value transactions require additional verification.
+
+3. RECORD KEEPING
+All fraud detection decisions, model outputs, and explanations must be retained for 7 years.
+SHAP explanations and feature attributions are considered part of the audit trail.
+Digital records must be stored in tamper-evident format.
+
+4. REGULATORY COMPLIANCE
+All fraud detection systems must comply with PCI DSS requirements.
+Model decisions must be explainable to regulators upon request.
+Annual compliance audits must include AI/ML model governance review.

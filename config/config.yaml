@@ -1,0 +1,134 @@
+# ============================================================
+# FraudShield AI – Master Configuration
+# ============================================================
+
+project:
+  name: "FraudShield AI"
+  version: "1.0.0"
+  author: "Roshan Peeter Jacob"
+
+paths:
+  raw_data: "data/raw/creditcard.csv"
+  processed_data: "data/processed/"
+  drift_data: "data/drift/"
+  graph_data: "data/graph/"
+  models_dir: "models/"
+  mlruns_dir: "mlruns/"
+
+data:
+  target_column: "Class"
+  feature_columns_pca: ["V1","V2","V3","V4","V5","V6","V7","V8","V9","V10",
+                         "V11","V12","V13","V14","V15","V16","V17","V18","V19","V20",
+                         "V21","V22","V23","V24","V25","V26","V27","V28"]
+  additional_features: ["Amount", "Time"]
+  test_size: 0.2
+  random_state: 42
+  scaling_method: "standard"   # standard | minmax | robust
+
+imbalance:
+  strategy: "smote"            # smote | class_weight | adasyn
+  smote_ratio: 0.5
+  random_state: 42
+
+models:
+  baseline:
+    type: "logistic_regression"
+    params:
+      C: 1.0
+      max_iter: 1000
+      class_weight: "balanced"
+
+  random_forest:
+    type: "random_forest"
+    params:
+      n_estimators: 200
+      max_depth: 15
+      class_weight: "balanced"
+      random_state: 42
+
+  xgboost:
+    type: "xgboost"
+    params:
+      n_estimators: 300
+      max_depth: 8
+      learning_rate: 0.05
+      scale_pos_weight: 577   # ratio of negatives / positives
+      eval_metric: "aucpr"
+      random_state: 42
+
+  ann:
+    type: "ann"
+    params:
+      hidden_layers: [128, 64, 32]
+      dropout_rate: 0.3
+      learning_rate: 0.001
+      epochs: 50
+      batch_size: 2048
+      early_stopping_patience: 5
+
+  autoencoder:
+    type: "autoencoder"
+    params:
+      encoding_dim: 14
+      hidden_layers: [64, 32]
+      learning_rate: 0.001
+      epochs: 100
+      batch_size: 512
+      threshold_percentile: 95
+
+  gnn:
+    type: "graph_attention_network"
+    params:
+      hidden_channels: 64
+      heads: 4
+      num_layers: 2
+      dropout: 0.3
+      learning_rate: 0.001
+      epochs: 100
+
+risk_scoring:
+  thresholds:
+    low: 0.3
+    medium: 0.7
+    high: 0.9
+  alert_threshold: 0.7
+
+explainability:
+  shap:
+    max_samples: 1000
+    top_features: 10
+
+streaming:
+  kafka:
+    bootstrap_servers: "localhost:9092"
+    topic_incoming: "transactions"
+    topic_predictions: "fraud_predictions"
+    consumer_group: "fraud_detector"
+    batch_timeout_ms: 100
+
+rag:
+  vector_db: "chromadb"
+  collection_name: "fraud_policies"
+  embedding_model: "all-MiniLM-L6-v2"
+  llm_model: "gpt-3.5-turbo"
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 5
+
+monitoring:
+  drift:
+    reference_window: 10000
+    detection_method: "evidently"
+    check_interval_minutes: 60
+  metrics:
+    track: ["precision", "recall", "f1", "auc_pr", "false_positive_rate"]
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  cors_origins: ["*"]
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8501

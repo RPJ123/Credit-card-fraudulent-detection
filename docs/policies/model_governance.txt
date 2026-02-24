@@ -1,0 +1,28 @@
+MODEL GOVERNANCE FRAMEWORK
+
+1. MODEL VALIDATION
+All fraud detection models must achieve minimum Recall >= 90% and Precision >= 85%.
+Models must be validated on out-of-time samples before production deployment.
+Champion-challenger testing must be conducted for at least 2 weeks before model swap.
+Validation results must be documented and approved by the model risk committee.
+
+2. MODEL MONITORING
+Feature drift must be checked weekly using statistical tests.
+Model performance must be tracked continuously via precision, recall, and AUC-PR.
+If drift exceeds 10% of features, model retraining must be triggered.
+Performance degradation alerts must fire if recall drops below 85%.
+
+3. EXPLAINABILITY
+Every fraud decision must include top-3 feature attributions (SHAP values).
+Explanations must be human-readable and stored alongside the transaction record.
+Aggregated feature importance reports must be generated monthly.
+
+4. MODEL LIFECYCLE
+Models must be retrained at minimum quarterly or when drift is detected.
+All model versions must be registered in the model registry (MLflow).
+Retired models must be archived with full training metadata.
+
+5. BIAS AND FAIRNESS
+Models must be tested for demographic bias before deployment.
+No protected attributes may be used directly or indirectly as features.
+Fairness metrics must be included in quarterly model review reports.

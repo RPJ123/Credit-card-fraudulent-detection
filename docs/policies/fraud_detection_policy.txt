@@ -1,0 +1,25 @@
+FRAUD DETECTION POLICY v2.1
+
+1. TRANSACTION MONITORING
+All credit card transactions exceeding $500 must undergo enhanced fraud screening.
+Transactions flagged with a fraud probability above 0.7 require manual review within 24 hours.
+Transactions with fraud probability above 0.9 must be automatically blocked and the cardholder notified.
+
+2. RISK CLASSIFICATION
+- LOW RISK (score < 0.3): Normal processing, no action required.
+- MEDIUM RISK (0.3 - 0.7): Enhanced monitoring, flag for daily review.
+- HIGH RISK (> 0.7): Immediate alert to fraud team, potential transaction block.
+
+3. FALSE POSITIVE MANAGEMENT
+False positive rate must be maintained below 2% to minimize customer friction.
+Customers affected by false blocks must be contacted within 2 hours.
+A feedback loop must be established to retrain models quarterly.
+
+4. REPORTING
+Weekly fraud reports must be generated for the compliance committee.
+All blocked transactions must be documented with reason codes.
+Monthly trend analysis must be presented to senior management.
+
+5. ESCALATION PROCEDURES
+Transactions above $10,000 with fraud probability > 0.5 must be escalated to senior analysts.
+Repeated fraud flags on the same card within 24 hours trigger an automatic card freeze.

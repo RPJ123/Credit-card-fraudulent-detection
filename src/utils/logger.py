@@ -1,0 +1,30 @@
+"""Centralized logging configuration for FraudShield AI."""
+
+import logging
+import sys
+from pathlib import Path
+
+
+def get_logger(name: str, level: int = logging.INFO) -> logging.Logger:
+    logger = logging.getLogger(name)
+    if logger.handlers:
+        return logger
+
+    logger.setLevel(level)
+
+    fmt = logging.Formatter(
+        "[%(asctime)s] %(levelname)-8s %(name)s – %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+
+    console = logging.StreamHandler(sys.stdout)
+    console.setFormatter(fmt)
+    logger.addHandler(console)
+
+    log_dir = Path("logs")
+    log_dir.mkdir(exist_ok=True)
+    file_handler = logging.FileHandler(log_dir / "fraudshield.log")
+    file_handler.setFormatter(fmt)
+    logger.addHandler(file_handler)
+
+    return logger
